@@ -1,10 +1,18 @@
 When using the default Auth_Basic authentication type, you get a bunch of basic user account infrastructure mechanisms.
 
 ## Groups
+Groups are what you use to define rights. Individual users are then assigned to a group in order to receive permissions on the site.  Groups are not something you can define with the default web interface (yet).  There are 5 defined groups, which are as follows:
 
+1. **titan** - this is the super user group which always has rights to do everything. The only user assigned to this group is the first user created during site installation.
+1. **admin** - this is a normal admin role group which may be restricted from some actions (like Delete)
+1. **privileged** - a user with above normal rights, like a moderator
+1. **restricted** - a normal user
+1. **dinner_guest** - the "guest" which is not logged in
 
 ## User Accounts
+The Account table has minimal information in it... account_id, account_name, and external_id. Self explanatory except that external_id is not used for anything in the website, purely there for helping link accounts to some external account system to support a master/slave set of user accounts.  
 
+I have strived to use the current "best practice" approach to user security and cookie use and have come up with the following two "Auth" tables to keep track of account passwords and cookie use: auth and auth_cookie. The auth table manages authentication by keeping track of an email associated with the account along with a 60 char hash & 16 char salt of the user's password.  Salts are randomly generated for each new account so that each time a password is saved or changed, a new salt is used. The auth_cookie table keeps track of cookies so that account passwords will not be stored inside the cookie but uses a large, randomly generated token instead.
 
 ## Permissions
 **res/Permissions.php** - Permission definitions can be defined here without labels and descriptions.

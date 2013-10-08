@@ -39,3 +39,6 @@ Add your group of rights to the $namespace_keys array and then add a public clas
     );
 
 Note that these two classes and their respective array variables will be merged together; what this means is that if you define new rights only in the "res/i18n/en/Permissions.php" file, they will still be considered "defined rights" such that the website will operate on them normally.  It is considered best practice, though, to define them in both places so that language dependency is not an issue.
+
+## Usage
+Inside Actors, Scenes, or the Director, you can use `$this->isGuest()` to determine if the visitor is not logged in. Views would typically use `$v->isGuest()` to access it's Scene's method.  Aside from that check, you would use the `isAllowed($aNamespace,$aPermission,$acctInfo);` method to check for specific permissions granted to the currently logged in user.  `$this->isAllowed('my_right_namespace','modify')` is the typcial usage, with the last parameter being used only if you want to check a specific user's permission besides the one currently viewing the page.

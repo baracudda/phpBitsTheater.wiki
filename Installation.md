@@ -1,0 +1,1 @@
+When you install all the files into your "htdocs" folder, you need to do a search and replace on "com\blackmoonit\bits_theater" to "your\domain\myproject".  The file extensions you will need to perform this replace on is *.php and *.tpl.

@@ -3,3 +3,5 @@ When you install all the files into your "htdocs" folder, you need to do a searc
 Apache stuff here
 
 Once you have Apache set up, just visit the site and it will start installation script.  You will want full access rights in the folder so it can install itself.
+
+Configuration files are stored in `app/config/[%server_name]/*` so that you can have a localhost development machine and a server you upload files to all share the same repository and their config files should not collide.

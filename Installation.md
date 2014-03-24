@@ -1,4 +1,4 @@
-When you install all the files into your "htdocs" folder, you need to do a search and replace on "com\blackmoonit\bits_theater" to "your\domain\myproject".  The file extensions you will need to perform this replace on is *.php and *.tpl.
+When you install all the files into your "htdocs" folder, you need to change `res/templates/Settings::APP_NAMESPACE = 'com_mydomain_mywebapp';` to use your own namespace.  Once that is changed, after the site is installed, your classes will be auto-loaded using that namespace. This way framework files can keep the BITS framework namespace and your own code uses another (better for updating the framework at a later date).
 
 Apache stuff here
 

@@ -11,4 +11,4 @@ The framework comes with two styles of user permissions:
 
 Once you have re-defined `res/templates/Settings::APP_NAMESPACE = 'com_mydomain_mywebapp';` to use your own namespace, you can use the WEBAPP_NAMESPACE constant to refer to it (after site installation, the constant is not defined during the install process). You will want to refer to your classes using the string value of your WEBAPP_NAMESPACE with 'actor\MyActorClass' or 'model\MyModelClass' appended to it; e.g. `use com_mydomain_testproject\model\PhonebookModel;`.  You also have WEBAPP_PATH and WEBAPP_JS to use in case you want them.  Please note that WEBAPP_JS is located in `app/js` and simple minimization instructions are also located there (including a Windows batch file). Example use from inside a view.php file: `$w .= '<script type="text/javascript" src="'.WEBAPP_JS.'my_js_stuff.js"></script>';`
 
-
+Logo (http://imgur.com/DAqzg7E)

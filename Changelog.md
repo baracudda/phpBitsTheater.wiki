@@ -4,9 +4,11 @@
   1. Introduced login auto-lockout after X failed attempts per hour.
   1. Introduced CSRF protection for API's using "ajaj" prefix.
   1. Introduced non-cached-auth for API's using "api" prefix.
+
 ### 3.3.0 (2016-Jan-15)
   1. Created a standardized API response object, if desired.
   1. Shutdown code that helps debugging Out of Memeory errors.
+
 ### 3.0.0
   1. Features introduced, version numbers can be displayed and now have meaning.
   2. The CSS classes `data-*` have been renamed to `db-*` to avoid HTML5 class conflicts.

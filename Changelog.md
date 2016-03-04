@@ -1,5 +1,14 @@
 ## BitsTheater Framework Changelog
 
+### 3.3.2 (2016-Mar-03)
+  1. Cookie management updated to allow HTTPOnly flag
+  1. getProp() smarter in that lower case class names figured out just like Actor class names
+  1. Registration cap website option added
+  1. Costumes with toJson() methods respected if passed to the "results_as_json" view
+  1. CommonMySql costume created to help simplify common model tasks.
+  1. Newly introduced CSRF protection mechanism debugged
+  1. Admin> Settings page now protected by CSRF protection mechanism
+
 ### 3.3.1 (2016-Feb-01)
   1. Introduced login auto-lockout after X failed attempts per hour.
   1. Introduced CSRF protection for API's using "ajaj" prefix.

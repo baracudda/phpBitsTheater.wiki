@@ -48,3 +48,4 @@ Currently defined "universal" cause_tokens which are defined in the BrokenLeg cl
 * NOT_DONE_YET, HTTP response code: 501
 * DB_CONNECTION_FAILED, HTTP response code: 503
 * NOT_AUTHORIZED, HTTP response code: 401
+* ENTITY_NOT_FOUND, HTTP response code: 404

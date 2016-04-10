@@ -1,6 +1,6 @@
 ## BitsTheater Framework Changelog
 
-### 3.4.4 (2016-Apr-09)
+### 3.4.4 (2016-Apr-10)
   1. Actor refactored so the SEO URL transformation can be tweaked on an Actor-by-Actor basis now.
   1. The base Actor public methods cannot be called via URL by default.
   1. BrokenLeg converts Exceptions more completely so that more information is passed to the caller.
@@ -13,6 +13,9 @@
   1. Install now provides an API endpoint to accomplish the entire install process in one call. This allows
      automation such as Ansible to install a website entirely without human interaction.
   1. Boolean website settings that employed a checkbox widget now work properly when unchecking them.
+  1. "Auth" website settings now editable by a non-titan group admin.
+  1. PHP 5.5 deprecated code fixed.
+  1. Strings::wordWrap() greatly improved to attempt to break on word boundaries.
 
 ### 3.3.2 (2016-Mar-03)
   1. Cookie management updated to allow HTTPOnly flag

@@ -16,6 +16,7 @@
   1. "Auth" website settings now editable by a non-titan group admin.
   1. PHP 5.5 deprecated code fixed.
   1. Strings::wordWrap() greatly improved to attempt to break on word boundaries.
+  1. Improved security for permission related endpoints.
 
 ### 3.3.2 (2016-Mar-03)
   1. Cookie management updated to allow HTTPOnly flag

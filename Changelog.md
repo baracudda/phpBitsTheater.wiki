@@ -1,5 +1,17 @@
 ## BitsTheater Framework Changelog
 
+### 3.4.5 (2016-May-06)
+  1. CLI capability introduced.
+  1. getModel()/getProp() can now accept the full class name as its parameter.
+  1. Saving list of configuration settings now returns those that were changed.
+  1. AuthGroups & BitsGroups refactored to ensure protection from SQL Injection.
+     Admins were the only ones capable of introducing such SQL Injection, so the
+     threat for earlier versions is quite low.
+  1. "Action" configuration setting introduced so that Buttons are now an option.
+  1. Traits for various classes have been introduced.
+  1. CSRF tokens now take advantage of the AuthBasic token mechanism, if available.
+  1. The hidden input companion field for checkboxes now has its value default to "0". 
+
 ### 3.4.4 (2016-Apr-10)
   1. Actor refactored so the SEO URL transformation can be tweaked on an Actor-by-Actor basis now.
   1. The base Actor public methods cannot be called via URL by default.

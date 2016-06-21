@@ -1,5 +1,14 @@
 ## BitsTheater Framework Changelog
 
+### 3.5.0 (2016-June-21)
+  1. Move configs folder out from [site]/app/configs to just [site]/configs for new sites.
+  1. Remove the "no_sessions" workaround which just causes more trouble than it is worth.
+  1. Updated PasswordReset feature.
+  1. Updated SqlBuilder to handle paged queries easier.
+  1. Added UserParameterException.
+  1. Updated CLI with a -h param to specify which config to use.
+  1. Allow CLI to operate from any folder, not just from the app/cli subfolder.
+
 ### 3.4.5 (2016-May-06)
   1. CLI capability introduced.
   1. getModel()/getProp() can now accept the full class name as its parameter.

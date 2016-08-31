@@ -1,5 +1,8 @@
 ## BitsTheater Framework Changelog
 
+### 3.5.1 (2016-Sept-01)
+  1. Output to ICS (vCalendar format) now available.
+  1. SetupDb moved into PropCloset so a website can descend from it.
 ### 3.5.0 (2016-June-21)
   1. Move configs folder out from [site]/app/configs to just [site]/configs for new sites.
   1. Remove the "no_sessions" workaround which just causes more trouble than it is worth.

@@ -1,5 +1,16 @@
 ## BitsTheater Framework Changelog
 
+### 3.5.2 (2016-Sept-27)
+  1. Actor static methods are now denied URL access by default
+  1. Scene now permits a switch to specifically enable/disable the Pager mechanism (for export purposes).
+  1. UserParameterException added INVALID_ARGUMENT_VALUE.
+  1. Added WornForRestService::sendRequestToRestService().
+  1. Login fixed to handle multiple sessions/windows/devices with anti-CSRF tokens correctly.
+  1. Password reset now sets the anti-CSRF token correctly so a JavaScript font-end will actually work as intended.
+  1. Upgrade feature (e.g. db schema changes) now displays the error message, if any; also calls the SetupDb::normalizeFeature() non-statically like it should (meaning it can be overridden now).
+  1. Added anti-CSRF token mechanism to default Accounts and Rights views.
+  1. Fixed OutputToCSV so that double-double-quotes ("") are used whenever double quotes are encountered within data; also check for "+" at start of field data to prevent Excel from converting value to formula, prepend with '=' before enclosure.
+
 ### 3.5.1 (2016-Sept-01)
   1. Output to ICS (vCalendar format) now available.
   1. SetupDb moved into PropCloset so a website can descend from it.

@@ -1,5 +1,15 @@
 ## BitsTheater Framework Changelog
 
+### 3.6 (2016-Nov-02)
+  1. BrokenLeg now also provides mnemonic constants for a selection of HTTP error codes, so that the numeric constants for errors can be more obviously tied to those standard codes.
+  1. Strings::var_dump() modified to avoid fetching data from DB Cursor objects (PDOStatements).
+  1. OutputToCSV modified to accept any object with a fetch() method rather than specifically a PDOStatement.
+  1. Created a new costume, IteratedSet, for enabling printing out DB Cursor objects (PDOStatements); modified "results_as_json" view to detect and use printToJson() method, if found; added APIResponse::printToJson() method.
+  1. SqlBuilder adds a couple of methods for standardizing logging SQL failures and throwing DbExceptions.
+  1. Finally figured out how to get a costume to get all its public properties (very useful for exporting data); updated ABitsCostume and ASimpleCostume to export only public properties by default.
+  1. Created new AuthAccount API endpoints; updated Auth DB schema (AuthBasic model); updated Permissions and AuthGroups to accommodate as well; "is_active" flag can prevent logins if FALSE.
+  1. Added CLI terminal effects (colors, bold, reverse, etc.).
+
 ### 3.5.2 (2016-Sept-27)
   1. Actor static methods are now denied URL access by default
   1. Scene now permits a switch to specifically enable/disable the Pager mechanism (for export purposes).

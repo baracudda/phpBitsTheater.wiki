@@ -8,6 +8,10 @@ The next configuration can happen in one of two forms:
 
   * Copy/edit the example.apache2.conf out of the website's /configs folder into Apache's /etc/apache2/sites-enabled folder.  Once you have that copied, you will need to edit the first line in that file so that <Directory /var/www/mysite/> it the actual path you used when uploading the website files – which in our example is /var/www/pulse.  Once the file has been copied and edited, you will need to restart Apache.
 
+Common error logs to check while developing is the Apache error log typically found at `/var/log/apache2/error.log` and the the normal system log typically found at `/var/log/syslog`. An example of how to use the tail command to watch these logs update in real-time would be:
+> sudo tail -f /var/log/apache2/error.log
+
+
 ## Upload Website Files to the Web Server
 Several alternate methods may apply, but the goal is to place the website files as a subfolder inside your server’s webroot folder. Many installations are accomplished as a virtual host, so that is what these instructions lean towards. Your particular installation may vary.
 > Ensure you have local access to the server, or at the very least, SSH server access so that you can execute commands such as “mkdir”, “chown”, and “chmod” as part of the installation process. Ensure you have a means to upload files to the server as well.

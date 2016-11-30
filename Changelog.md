@@ -1,5 +1,12 @@
 ## BitsTheater Framework Changelog
 
+### 3.6.1 (2016-Nov-30)
+  1. APIResponse::setError() added a boolean SetResponseCode parameter
+  1. added Arrays::parseCsvParamsStringToArray() util method to convert a CSV string of params into a true associative 2D array.
+  1. AuthBasic::removeStaleTokens() was broken since it compared a timestamp with a string, not a SQL error, but a logic error.
+  1. introduced the MODEL_NAME constant inside app/models so that descendant websites may use IDirected->getProp( ModelClass::MODEL_NAME ) rather than a string which may get misspelled.
+  1. refactored fingerprints/circumstances POST vars to parse auth_header_data as if constructed for the HTTP Authorization header so there is only one way to build/parse Broadway Auth data; easier to extend and fewer mistakes that way; modified ping/pong results; added ability to pre-provision hardware ID mapped to an auth account; added traits for HTTP Auth header to make it easier to understand.
+
 ### 3.6 (2016-Nov-02)
   1. BrokenLeg now also provides mnemonic constants for a selection of HTTP error codes, so that the numeric constants for errors can be more obviously tied to those standard codes.
   1. Strings::var_dump() modified to avoid fetching data from DB Cursor objects (PDOStatements).

@@ -1,5 +1,8 @@
 ## BitsTheater Framework Changelog
 
+### 3.6.2 (2016-Dec-13)
+  1. added Account::addMobileHardwareIdsForAutoLogin() which sets the "hardware_ids" field of returned Account information via the get() and getAll() endpoints.
+
 ### 3.6.1 (2016-Nov-30)
   1. APIResponse::setError() added a boolean SetResponseCode parameter
   1. added Arrays::parseCsvParamsStringToArray() util method to convert a CSV string of params into a true associative 2D array.

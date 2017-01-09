@@ -1,5 +1,11 @@
 ## BitsTheater Framework Changelog
 
+### 3.6.3 (2017-Jan-09)
+  1. update PHPMailer library to fix security issues.
+  1. add a generic AuthBasic::removeTokensFor(auth_id, acct_id, pattern) so that descendant websites can more easily manipulate tokens.
+  1. MySQL 5.7 changes how TIMESTAMP disallows NULL by default, so it must be specified where required.
+  1. SqlBuilder::replaceSelectFieldsWith() updated to look for `/* FIELDLIST */` and `/* /FIELDLIST */` hints so that a complex nested SQL query with JOINs can easily use the `getQueryTotals()` method, if desired without screwing up the regex that replaces the SELECT ... FROM field list with count() fields.
+
 ### 3.6.2 (2016-Dec-13)
   1. added Account::addMobileHardwareIdsForAutoLogin() which sets the "hardware_ids" field of returned Account information via the get() and getAll() endpoints.
 

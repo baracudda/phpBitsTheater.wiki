@@ -45,7 +45,7 @@ Website configuration files are stored in `configs/[%server_name]/*` so that you
 The web application is able to reside in a single database or it can be split up into several different databases where the website operations related database (users, permissions and the like) are stored separately from the rest of the data. This can be different databases on the same server or even different servers, depending on your needs. This document will describe setting up a single database to house all the data.
 
 ### MySQL Database Administration
-Using your MySQL database administration application (command line, phpMyAdmin, etc.), create a database and assign it a database-specific user with all rights, except Grant. Make note of the access credentials for the user as you will need them during website installation. An example database and local user will be demonstrated by the next section.
+Using your MySQL database administration application (command line, phpMyAdmin, etc.), create a database and assign it a database-specific user with all rights, except Grant. Make note of the access credentials for the user as you will need them during website installation. An example database and local user will be demonstrated by the next section.  Please be aware that you should be setting up your database server to use UTC timezone. If you are running MySQL 5.7 and have a timezone less than UTC, you will get an error complaining about `1970-01-01 00:01` is an invalid default timestamp.
 
 ### Creating a Website Database and User in phpMyAdmin
 In the phpMyAdmin web application, you will first want to create a localhost-only user account that will have all but GRANT rights for the database you will be setting up.

@@ -1,5 +1,28 @@
 ## BitsTheater Framework Changelog
 
+### 3.7.0 (2017-Mar-10)
+  1. added Scene::isFieldSortable() to help determine allowed values for sorting; added Scene::getColHeaderHTML() to use the new isFieldSortable().
+  1. added SqlBuilder::sanitizeOrderByList() method to match sortable fields with the browser/user-supplied field to sort.
+  1. SqlBuilder::addParamIfDefined() should _not_ have or use the $aValueIfEmpty parameter, therefore that parameter has been removed (backwards compatible for existing code).
+  1. modified AuthBasic::getAccountsToDisplay() to utilize new SqlBuilder::sanitizeOrderByList().
+  1. modified Account::view_all to utilize the new Scene::isFieldSortable() and Scene::getColHeaderHTML().
+  1. added CLI version of Admin::apiWebsiteUpgrade().
+  1. added Strings::toInt() method for changing `""` and `null` to `NULL` and numeric INT strings to INT.
+  1. added Strings::sanitizeFilename() in case you wish to use a filename based on user input - not all-inclusive for every OS, but it is quick and functional for any currently existing file system.
+  1. Actor::getEntityID() is now Actor::getRequestData().
+  1. added Actor::createMyScene() to allow descendants to dictate a specific Scene descendant to use rather than force same name as the actor.
+  1. added WornForFeatureVersioning::addFieldToTable() as a convenience for adding individual fields to a table.
+  1. OutputToCSV should really have a means to detect the _client_ LineEnding rather than use a strictly Server-based OS determination.
+  1. added checks for Scene variables (`csv_opt_*`) to set CSV options in the View `results_as_csv` so that an Actor can tweak CSV output.
+  1. added the `results_as_txt` view as a specialized CSV output that merely outputs a text file using a client's detected line endings.
+  1. AuthBasicAccount::requestMobileAuth() now has a matching before/after login event methods descendants may override; also fixed default after() method since the model variable used was always empty.
+  1. default permission group for default registration code is now 3 (admin) rather than 2 (privileged).
+  1. added several Widgets::build*() convenience methods for various HTML input widgets.
+  1. Admin > Website Status page should refresh itself before being displayed now to include new Models you app may have introduced since the last time the code was upgraded.
+  1. res > Website::js_libs_load_list now uses file=>path just like the other load lists (backwards compatible with intkey=>file).
+  1. added PHP-loaded JavaScript objects as meta tag itemprop attributed JSON-encoded data-x attributes to include in HTML for use in JavaScript objects -- allows for easy URL and language localization during page rendering for use in client-side JS code.
+  1. added a standard JavaScript confirm style dialog fragment.
+
 ### 3.6.3 (2017-Jan-09)
   1. update PHPMailer library to fix security issues.
   1. add a generic AuthBasic::removeTokensFor(auth_id, acct_id, pattern) so that descendant websites can more easily manipulate tokens.

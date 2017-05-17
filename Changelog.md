@@ -1,5 +1,24 @@
 ## BitsTheater Framework Changelog
 
+### 3.8.0 (2017-May-??)
+  1. BUGFIX: AuthBasicAccount::ajajCreate() endpoint returns to expecting `account_group_id` as the POST variable name like it did prior to 3.7.0 instead of `account_group_ids`
+  1. BUGFIX: account delete forgot to also delete the group<->account mapping
+  1. CHANGE: Director::getModel(), aka getProp(), now throws exceptions if connection fails so that descendants can try/catch them
+  1. CHANGE: Scene::getColHeaderLabel() now defaults to returning the column name as the label
+  1. CHANGE: Regisseur class (means Stage Manager) now bootstraps the website and CLI use
+  1. CHANGE: autoload.php has been removed as it is no longer loaded since Regisseur supplanted it
+  1. ensure support for MySQL 5.7
+  1. always have WEBAPP_NAMESPACE defined, even if it is just BITS_NAMESPACE by default; if WEBAPP_NAMESPACE.AppDirector class exists, create that as global $director instead
+  1. added BrokenLeg::HTTP_MULTISTATUS=207 which reflects a "partial" success
+  1. model AuthBasic::registerAccount() now checks the POST variable `account_is_active` for a wider range of values to indicate true/false
+  1. added AuthPasswordReset costume to the CursorCloset so descendants can override it
+  1. added FileUtils::isEmptyCSV() to indicates whether a row returned by the standard PHP function fgetcsv() could be considered "empty"
+  1. added ARecord, ARecordSet, and ARecordList ancestors for costumes focused on working with table rows
+  1. modified `cli_bootstrap.php` so that an action can override/extend CLI options
+  1. added WornForCLI::writeLog() to write a message to the appropriate output stream as well as (errorLog/debugLog/BrokenLeg::toss)
+  1. added ISqlSanitizer interface and WornForSqlSanitize trait to help build SQL with a user defined field set and/or a user defined sort and yet protect against SQL Injection attacks
+  1. added ISqlSanitizer implementation to Account scene for AuthBasicAccount model to use
+
 ### 3.7.0 (2017-Mar-10)
   1. Scenes should also have a Closet folder that active Scenes can descend from.
   1. added Scene::isFieldSortable() to help determine allowed values for sorting; added Scene::getColHeaderHTML() to use the new isFieldSortable().

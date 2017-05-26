@@ -1,6 +1,6 @@
 ## BitsTheater Framework Changelog
 
-### 3.8.0 (2017-May-??)
+### 3.8.0 (2017-May-26)
   1. BUGFIX: AuthBasicAccount::ajajCreate() endpoint returns to expecting `account_group_id` as the POST variable name like it did prior to 3.7.0 instead of `account_group_ids`
   1. BUGFIX: account delete forgot to also delete the group<->account mapping
   1. CHANGE: Director::getModel(), aka getProp(), now throws exceptions if connection fails so that descendants can try/catch them

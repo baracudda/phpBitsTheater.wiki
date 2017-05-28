@@ -3,7 +3,6 @@ Given the following SQL statement, how would one convert it to use the SqlBuilde
 > "SELECT pack_test_id, text from {$this->tnPackageTests} pt JOIN {$this->tnTests} t on pt.test_id = t.test_id WHERE package_id = '$package_id' && stopped = 0 && acronym in (3, 5, 7, 9, 14, 16, 17)"
 
 ```php
-<?php
 //Knowing how to write SQL statements with PHP's PDO classes, especially using
 //  parametrized queries, will help you greatly understand the SqlBuilder class.
 //  First, we create a new instance and map this model to it so that queries will

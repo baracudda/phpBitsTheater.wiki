@@ -1,5 +1,17 @@
 ## BitsTheater Framework Changelog
 
+### 3.8.1 (2017-Jul-04)
+  1. CHANGE: ANonDbModel::setupModel() interferes with real DB models being created during install -- renamed setupNonDbModel()
+  1. CHANGE: 403/401 discombobulated so consumers of REST endpoints can act appropriately based on the actual auth issue
+  1. CHANGE: Director::onShutdown() event should not force an exit() since we're already exiting the script execution and there might be other registered shutdown scripts that need to execute
+  1. CHANGE: OutputToCSV should output columns that contain a leading "0" as text just like leading "+".
+  1. Added deep SQL-to-ISO datetime converter to `CommonMySql`
+  1. BrokenLeg added ACT_* constants for ease-of-use
+  1. checkPermission() added to IDirected to throw 403/401 exception rather than return a boolean like isAllowed()
+  1. WornByActor removed in favor of using IDirected
+  1. WornForRestService should use initialized properties rather than fixed config names
+  1. AuthBasic should not use &params for Object parameters with type hints (unneeded and can cause errors if using function results instead of variables)
+
 ### 3.8.0 (2017-May-26)
   1. BUGFIX: AuthBasicAccount::ajajCreate() endpoint returns to expecting `account_group_id` as the POST variable name like it did prior to 3.7.0 instead of `account_group_ids`
   1. BUGFIX: account delete forgot to also delete the group<->account mapping

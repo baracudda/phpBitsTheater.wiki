@@ -1,5 +1,21 @@
 ## BitsTheater Framework Changelog
 
+### 3.8.2 (2017-Oct-24)
+  1. BUGFIX: CLI --host long option should be defined as `host:` so that it will actually accept an input.
+  1. CHANGE: added B option to RewriteRule in .htaccess to handle "+" in the URL (encoded or not).
+  1. CHANGE: update the standard API error result so that "extra" information can be returned via the "data" property.
+  1. CHANGE: expanded many costume constructors to use IDirected rather than the more limited Director as a parameter. Since this is a type-compatible change, no code should be affected by it.
+  1. CHANGE: added an optional HTTP response code as a parameter to APIResponse::resultsWithData().
+  1. CHANGE: The Permissions Scene now implements WornForSqlSanitize.
+  1. clarified several MailUtils type hints and removed superfluous "&" object parameter definitions.
+  1. added Director::checkIfAnyAllowed() as a convenience method for checking if any of a set of permissions is allowed.
+  1. added a helper exception to Model::query() in order to help developers to catch "not a SQL string" SQL problems.
+  1. added WornForFeatureVersioning::isIndexDefined().
+  1. added WornForSqlSanitize::getRequestedFieldList().
+  1. added BitsGroups::getListForPicker().
+  1. added simple CLI script to return a generated UUID.
+  1. added CLI script to help determine value for "localhost" when trying to connect to a database via an SSH tunnel while inside a Docker container.
+ 
 ### 3.8.1 (2017-Jul-04)
   1. CHANGE: ANonDbModel::setupModel() interferes with real DB models being created during install -- renamed setupNonDbModel()
   1. CHANGE: 403/401 discombobulated so consumers of REST endpoints can act appropriately based on the actual auth issue

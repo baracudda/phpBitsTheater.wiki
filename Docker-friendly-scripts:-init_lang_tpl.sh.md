@@ -28,11 +28,11 @@ function processCLIArgs
     while [[ $# -gt 0 ]] ; do
         case $1 in
             --lang-code|--lang)
-                export DEFAULT_LANGUAGE_CODE=$(lowercase $2)
+                export DEFAULT_LANGUAGE_CODE=$( lowercase $2 )
                 shift # extra beyond the "shift" at the end of the block
                 ;;
             --lang-region|--region)
-                export DEFAULT_REGION_CODE=$(uppercase $2)
+                export DEFAULT_REGION_CODE=$( uppercase $2 )
                 shift # extra beyond the "shift" at the end of the block
                 ;;
             *)

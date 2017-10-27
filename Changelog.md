@@ -1,6 +1,6 @@
 ## BitsTheater Framework Changelog
 
-### 3.8.2 (2017-Oct-24)
+### 3.8.2 (2017-Oct-27)
   1. BUGFIX: CLI --host long option should be defined as `host:` so that it will actually accept an input.
   1. CHANGE: added B option to RewriteRule in .htaccess to handle "+" in the URL (encoded or not).
   1. CHANGE: update the standard API error result so that "extra" information can be returned via the "data" property.

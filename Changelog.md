@@ -1,5 +1,45 @@
 ## BitsTheater Framework Changelog
 
+### 4.0.0 (2018-Apr-04)
+  1. NEW REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version (Automatic argument wrap/unwrap "..." and class const concatenation).
+  1. MIGRATION NOTICE: Sites using the default AuthBasic model in a previous version will require use of the CLI actionWebsiteUpdate script.
+  1. CHANGE: reorganized repo, moving framework code into subfolder called `framework`.
+  1. CHANGE: moved AuthPasswordReset costume base out of CursorCloset and into the new Wardrobe subfolder.
+  1. CHANGE: moved DbConnInfo to app/costumes & Wardrobe.
+  1. CHANGE: ISqlSanitizer::getDefinedFields() and getSanitizedFieldList() are now static; added getPagerPageSize(), getPagerQueryOffset(), and setPagerTotalRowCount().
+  1. CHANGE: internal site "current logged in account" uses AccountInfoCache class along with getMyAccountInfo() and the new createAccountInfoObj() methods.
+  1. CHANGE: Auth groups (permission roles) now utilize getTitanGroupID() and introduced model methods for updateName(), updateEmail() and updatePassword() so the actor does not need to create SQL queries; reason: these changes attempt a more model-agnostic codebase.
+  1. CHANGE: Feature update code is more verbose (both CLI output and logs) and always updates the Auth model before any other model.
+  1. CHANGE: Default Auth model is now AuthOrg rather than AuthBasic which combines many of the basic tables and adds org/suborg tables; otherwise acts the same - but requires use of the CLI actionWebsiteUpdate script to migrate old schemas to the new mechanism.
+  1. CHANGE: debugLog(), errorLog(), and getRes() methods to accept any number of parameters rather than a single string. NOTE: this feature uses the unpack operator "..." which requires PHP 5.6+.
+  1. CHANGE: make default CLI action args optional.
+  1. corrected a bunch of class references, @var types, and phpDoc comments.
+  1. DbConnSettings will now check for "charset" and use if found, defaulting to "utf8mb4" if not (prior versions hardcoded a charset of "utf8").
+  1. DBConnInfo modified to parse a URI for db connection information, which can be set via a "dbconn-NAME" environment variable rather than a ".ini" file.
+  1. added feature to create the database(s) and database user(s) if administrative credentials are supplied during the install wizard.
+  1. SqlBuilder defines a const for and enforces the not-equal "<>" standard.
+  1. added SqlBuilder nestable transaction methods.
+  1. added AdamEve::logErrors() and logStuff() which calls debugStr() on all function args and logAsJSON() which makes it available to most objects.
+  1. added Config::getDefinedSettings().
+  1. added Added CLI scripts to push framework files to a remote server.
+  1. added Strings::bytesToSemanticSize() and updated Strings::semanticSizeToBytes() to work with up to Yottabyte values (3x beyond Petabyte).
+  1. added BrokenLeg::ACT_NOT_ACCEPTABLE and ACT_* consts to several Exception classes that descend from BrokenLeg.
+  1. IteratedSet now checks for onFetch() for every record class it fetches in addition to its own object's onFetch() method so that a record class can define its own onFetch() behavior, if desired.
+  1. added ARecord::getExportFieldList() to make the protected `mExportTheseFields` property publicly accessible.
+  1. added static helper method ARecord::fetchInstanceFromStatement().
+  1. added some ManagedMedia endpoints.
+  1. added the "size" property and exportData() method to the FileUploadInfo class.
+  1. added FileUtils::getFileSize() and getFileSizeOfStream().
+  1. added prototype Amazon S3 support classes.
+  1. added a result view that calls obj::printOutput($v).
+  1. added Model::getDateTimeAsDbTimestampFormat() method which takes the model dbtype into account.
+  1. added sample appdefines.php script.
+  1. added actors/Api.php sample script.
+  1. added Actor::getMyScene() to help descendants use object typecasting if they override the standard Scene object.
+  1. added WornForFeatureVersioning trait methods describeColumn() and isFieldIndexed().
+  1. added WornByActor, WornByIDirectedForValidation, WornForExportData, and WornForPagerManagement traits.
+  1. introducing a Model const, TABLE_PREFIX_INCLUDES_DB_NAME, to auto-handle adding the DbName to the table name so that utilizing multiple simultaneous databases is easier.
+
 ### 3.8.2 (2017-Oct-27)
   1. BUGFIX: CLI --host long option should be defined as `host:` so that it will actually accept an input.
   1. CHANGE: added B option to RewriteRule in .htaccess to handle "+" in the URL (encoded or not).

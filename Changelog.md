@@ -1,5 +1,64 @@
 ## BitsTheater Framework Changelog
 
+### 4.1.0 (2018-Oct-08)
+  1. 4.x REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version such as automatic argument wrap/unwrap "..." and class const concatenation.
+  1. MIGRATION NOTICE: Titan role is removed, any account mapped to it will be migrated to use the authgroup with `group_num``=2 (the default is named Admin). Ensure your Admin group has rights defined or you will lock yourself out of the website.
+  1. MIGRATION NOTICE: moved the PHPMailer library underneath Composer management and its `vendor` lib folder.
+  1. BREAKING CHANGE: Scene now wears the WornForPagerManagement trait. Descendants that also wear that trait may start to complain about it.
+  1. BREAKING CHANGE: added abstract methods getManagedMediaPath() and getMediaStream() to ManagedMediaFile object.
+  1. BREAKING CHANGE: auth mechanisms now their own classes in `app/costumes/venue`. All descend from Wardrobe/ATicketForVenue which implements IWillCall.
+  1. BREAKING CHANGE: account session cache now caches entire record not just the ID, including rights, authgroups, and orgs.
+  1. CHANGE/FIX: `api/actor/method` URL format is now built-in as part of Director::routeRequest() so auth only happens once (occurred twice before this change).
+  1. CHANGE/FIX: URL resolution code refactored a bit so its clearer.
+  1. CHANGE/FIX: PHP session management improved to protect against more attack vectors.
+  1. CHANGE/FIX: a 25 message limit has been placed on `user_msgs` so the session list that contains them cannot grow indefinitely.
+  1. CHANGE/FIX: top-level BrokenLeg catch now returns proper HTTP response code, if defined.
+  1. CHANGE/FIX: a couple of instances where BrokenLeg::tossException() threw an exception now just returns the object.
+  1. CHANGE/FIX: IDirected::getConfigSetting() will now return the PHP code defined default if the Config model has a connection issue.
+  1. CHANGE: ABitsAccount base class now defines Account::loginAs() as an API Result method.
+  1. CHANGE: AuthBasicAccount::ajajDeactivate() now also removes the anti-CSRF, Cookie, and Lockout tokens related to the account. Effectively allows an admin to "reset" an account's locked out status by toggling its Active status.
+  1. CHANGE: a database connection exception now returns info about _which_ connection failed.
+  1. CHANGE: catch Actor::perform() exceptions and convert to BrokenLeg if determined to be an API result.
+  1. CHANGE: removed the legacy Actor::config property, but defines it dynamically to support older code that relies on it.
+  1. CHANGE: removed the legacy Scene::_config property, but defines it dynamically to support older code that relies on it.
+  1. CHANGE: moved WornForSqlSanitize to Wardrobe so websites can override if need be.
+  1. CHANGE: moved RightsMatrixProcessor to Wardrobe so websites can override if need be.
+  1. CHANGE: `WornForExportData::exportFilter()` was modified to protect against PHP warnings if the field does not exist in the source, but needs to always exist in the destination.
+  1. CHANGE: changing an account's email will now reset all passwordReset tokens.
+  1. CHANGE: SqlBuilder got some love clarifying some methods and adding others. Existing code won't break, but any SQL using the method addParam() should definitely be reviewed for clarity.
+  1. refactored methods in AuthAccount/Set CursorCloset classes so descendants can override easier.
+  1. CHANGE/FIX: actor Api now tests agaist a list of method prefixes and only calls upon ones defined with a scope of public, by default.
+  1. CHANGE/FIX: ManagedMediaFile is now abstract and defines the abstract getFile() method which it already used but forgot to define.
+  1. CHANGE/FIX: MenuItemResEntry class now calls getRes() and getConfigSetting() using its own IDirected context instead of from its _scene property.
+  1. CHANGE/FIX: AuthOrg data now flows through the costume and avoids sensitive data leaking in the process.
+  1. FIX: Actor::throwPermissionDenied() forgot to use $this->getRes().
+  1. FIX: database connection mis-config/error will not cause infinite connection loop anymore.
+  1. FIX: WornForPagerManagement trait now calls the correct method name for setPagerSize().
+  1. FIX: AuthPasswordReset::deleteAllTokens() now does not check for myNewToken.
+  1. FIX: AuthOrg::forModelConnection() and loadParentOrg() fixed.
+  1. added Strings::isUUIDtype4() and a bunch of HTTP header normalization methods.
+  1. added ManagedMediaFile and FileIOException classes.
+  1. added WEBAPP_NAME constant, so WEBAPP_NAMESPACE is now "WEBAPP_NAME . '\\'"; allows for the name to be used in places like FEATURE_ID, if desired.
+  1. added SiteSettings class; modified templates/code to utilize new class (stops IDE from complaining the config/Settings class is undefined).
+  1. added FileUtils::getTempFileName() which returns the name of a temporary file whose existence is managed and cleaned up by PHP when it is no longer needed. Very useful for creating files that only exist long enough for a client to download.
+  1. added Strings::getStackTrace() and added support to debugStr()/var_dump for inline-defined functions rather than crash on them.
+  1. added Actor::get/setApiResults(), Actor::setApiResultsAsNoContent(), and its alias Actor::setNoContentResponse().
+  1. Scenes now support a single IDirected constructor parameter as well as the original Actor and Action constructor.
+  1. added CurlRequestBuilder costume. WornForRestService utilizes the new costume.
+  1. added "auth account search" feature.
+  1. added BrokenLeg::setConditionCode(), setMessage(), and 208 HTTP_ALREADY_REPORTED definition.
+  1. added `ARecordSet::withContextAndColumns()` helper factory constructor to help use ARecord-like costumes in a more understandable fashion.
+  1. added ARecordSetPaged rather than add the trait WornForPagerManagement to ARecordSet as it could cause descendents that already have that trait to choke.
+  1. added FileUtils::deleteFolder().
+  1. added static AdamEve::debugOutput(), which all framework classes descend from.
+  1. added CLASS_OF_MAILER const to MailUtils.
+  1. added ability for log output to be in JSON format as well as directed output to file.
+  1. added Account::ajajChangeOrg().
+  1. added DbAdmin::pushOrgSetting().
+  1. IteratedSet now implements Countable and IteratorAggregate so that derived classes can be used in `foreach()` loops.
+  1. added new feature: account preferences storage mechanism similar to site config storage. Thanks Pasha!
+
+
 ### 4.0.0 (2018-Apr-04)
   1. NEW REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version (Automatic argument wrap/unwrap "..." and class const concatenation).
   1. MIGRATION NOTICE: Sites using the default AuthBasic model in a previous version will require use of the CLI actionWebsiteUpdate script.

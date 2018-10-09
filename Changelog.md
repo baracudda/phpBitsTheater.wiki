@@ -26,7 +26,7 @@
   1. CHANGE: `WornForExportData::exportFilter()` was modified to protect against PHP warnings if the field does not exist in the source, but needs to always exist in the destination.
   1. CHANGE: changing an account's email will now reset all passwordReset tokens.
   1. CHANGE: SqlBuilder got some love clarifying some methods and adding others. Existing code won't break, but any SQL using the method addParam() should definitely be reviewed for clarity.
-  1. refactored methods in AuthAccount/Set CursorCloset classes so descendants can override easier.
+  1. CHANGE: refactored methods in AuthAccount/Set CursorCloset classes so descendants can override easier.
   1. CHANGE/FIX: actor Api now tests agaist a list of method prefixes and only calls upon ones defined with a scope of public, by default.
   1. CHANGE/FIX: ManagedMediaFile is now abstract and defines the abstract getFile() method which it already used but forgot to define.
   1. CHANGE/FIX: MenuItemResEntry class now calls getRes() and getConfigSetting() using its own IDirected context instead of from its _scene property.

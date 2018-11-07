@@ -1,5 +1,28 @@
 ## BitsTheater Framework Changelog
 
+### 4.2.0 (2018-Nov-07)
+  1. 4.x REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version such as automatic argument wrap/unwrap "..." and class const concatenation.
+  1. MIGRATION NOTICE: execute the CLI actionMigrateWebsiteTo4.php script with option -p"install passphrase".
+  1. MIGRATION NOTICE: Titan role removed as of 4.1, any account mapped to it will be migrated to use the authgroup with `group_num``=2 (the default is named Admin). Ensure your Admin group has rights defined or you will lock yourself out of the website.
+  1. MIGRATION NOTICE: 4.1 moved the PHPMailer library underneath Composer management and its `vendor` lib folder.
+  1. BREAKING CHANGE: Since 4.1, AuthGroups::getAssignedRights() returns array of boolean instead of FORM_VALUEs; added RightsMatrixProcessor::getAssignedRightsForGroup() to return array of FORM_VALUEs to compensate.
+  1. BREAKING CHANGE: Since 4.1, Scene now wears the WornForPagerManagement trait. Descendants that also wear that trait may start to complain about it.
+  1. BREAKING CHANGE: Since 4.1, added abstract methods getManagedMediaPath() and getMediaStream() to ManagedMediaFile object.
+  1. BREAKING CHANGE: Since 4.1, auth mechanisms now their own classes in `app/costumes/venue`. All descend from Wardrobe/ATicketForVenue which implements IWillCall.
+  1. BREAKING CHANGE: Since 4.1, account session cache now caches entire record not just the ID, including rights, authgroups, and orgs.
+  1. CHANGE/FIX: CLI actions in app/cli should all be executable files by default.
+  1. CHANGE/FIX: Resources website->framework_version and _seq added and are used instead of SetupDb::FEATURE_VERSION_SEQ.
+  1. CHANGE/FIX: updated framework version to be 4.2.0 instead of still saying 3.8.2 :doh:.
+  1. CHANGE/FIX: fixed a bug with Auth::getAccountsToDisplay() which tried to limit by `group_id` and was totally the wrong SQL.
+  1. CHANGE/FIX: fix SqlBuilder::addSubQueryForColumn() not returning $this as it should.
+  1. CHANGE/FIX: fix AuthGroups::getGroupRegCodes() so it works with pre-4.0 code when no params are passed in; add getRolesToDisplay().
+  1. CHANGE/FIX: added actor AuthGroups::groups(), group(), and modify() to support pre-4.0 endpoints.
+  1. CHANGE/FIX: default views for accounts and permissions updated to work with 4.x AuthGroups model.
+  1. added cli/actionCreateDbSchema and cli/actionMigrateWebsiteTo4 CLI scripts.
+  1. added fragments for favicon and extras in header.php view file for easier descendant customized website header information.
+  1. added AuthGroups::getRolesToDisplay().
+
+
 ### 4.1.0 (2018-Oct-08)
   1. 4.x REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version such as automatic argument wrap/unwrap "..." and class const concatenation.
   1. MIGRATION NOTICE: Titan role is removed, any account mapped to it will be migrated to use the authgroup with `group_num``=2 (the default is named Admin). Ensure your Admin group has rights defined or you will lock yourself out of the website.

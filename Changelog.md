@@ -1,5 +1,12 @@
 ## BitsTheater Framework Changelog
 
+### 4.2.1 (2018-Nov-08)
+  1. CHANGE/FIX: "do no show" condition in rights matrix processor; right was denied, but failed to hide itself.
+  1. CHANGE/FIX: CLI actions protect against execution as non-CLI; ensure the correct cli_bootstrap is loaded (in case you have multiple different versions of BitsTheater websites installed and executing from some other website's folder; website upgrade protects against execution if no auth table (since we now have migrate-specific CLI action).
+  1. CHANGE: actor ABitsAccount::validatePswdChangeInput() returns $this instead of boolean TRUE.
+  1. added ARecord::getContext() method.
+
+
 ### 4.2.0 (2018-Nov-07)
   1. 4.x REQUIREMENT: PHP 5.6+ required as features are being used that were introduced in that version such as automatic argument wrap/unwrap "..." and class const concatenation.
   1. MIGRATION NOTICE: execute the CLI actionMigrateWebsiteTo4.php script with option -p"install passphrase".

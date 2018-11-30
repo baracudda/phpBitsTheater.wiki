@@ -1,5 +1,13 @@
 ## BitsTheater Framework Changelog
 
+### 4.2.2 (2018-Nov-30)
+  1. CHANGE/FIX: CLI actionCreateDbSchema needed a default for DBPORT.
+  1. CHANGE/FIX: AuthGroups::modifyGroupRights() uses the new AuthGroups::mergeDataForAuthPermissionGroup().
+  1. CHANGE: view fragment `js-dialog_confirm` now allows the caller to override the `itemprop` attribute and the message for the dialog.
+  1. added AuthGroups::mergeDataForAuthPermissionGroup() which uses MERGE SQL rather than DELETE/INSERT.
+  1. added AuthAccountInfo helper methods for setting the org and getting the org_id and parent_org_id.
+
+
 ### 4.2.1 (2018-Nov-08)
   1. CHANGE/FIX: "do no show" condition in rights matrix processor; right was denied, but failed to hide itself.
   1. CHANGE/FIX: CLI actions protect against execution as non-CLI; ensure the correct cli_bootstrap is loaded (in case you have multiple different versions of BitsTheater websites installed and executing from some other website's folder; website upgrade protects against execution if no auth table (since we now have migrate-specific CLI action).

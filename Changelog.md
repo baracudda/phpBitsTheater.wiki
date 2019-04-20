@@ -1,5 +1,16 @@
 ## BitsTheater Framework Changelog
 
+### 4.3.0 (2019-Apr-19)
+  Note: I consider this particular release to be a very stable release of multi-tenancy work since 4.0.0. No major changes anticipated.
+  1. CHANGE/FIX: ensure venues, orgs, permissions, and cli website upgrade features work as expected.
+  1. CHANGE/FIX: ensure the getSiteUrl() and getFullUrl() methods work with their arguments in a similar fashion.
+  1. CHANGE/FIX: ensure password reset by email feature still works as expected.
+  1. CHANGE/FIX: ensure stable PHP sessions so they are not created too often.
+  1. CHANGE/FIX: built-in Accounts web pages fix transition to AuthGroup UUID IDs.
+  1. CHANGE/FIX: addressed many warnings by fixing a bunch of typos mainly in catch() blocks.
+  1. ensure IDirected interface and their implemented methods have similar PHPDoc declarations.
+
+
 ### 4.2.2 (2018-Nov-30)
   1. CHANGE/FIX: CLI actionCreateDbSchema needed a default for DBPORT.
   1. CHANGE/FIX: AuthGroups::modifyGroupRights() uses the new AuthGroups::mergeDataForAuthPermissionGroup().

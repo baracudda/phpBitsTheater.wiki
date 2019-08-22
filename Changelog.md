@@ -1,7 +1,27 @@
 ## BitsTheater Framework Changelog
 
+### 4.3.1 (2019-Aug-22)
+  1. IMPORTANT FIX: updating an account to modify org membership will not forget orgs not visible to current one.
+  1. added: email reset link venue.
+  1. CHANGE/FIX: fixed schema update to return to Root org after looping through all defined orgs.
+  1. added: WornForFeatureVersioning::getFieldCollation().
+  1. CHANGE/FIX: CommonMySql::deepConvertSQLTimestampsToISOFormat() fixed; also standardized its usage.
+  1. added: CommonMySQL helper methods to convert ISO8601 formatted datetimes into MySQL format.
+  1. CHANGE/FIX: ARecord::fetchInstanceFromStatement() will now call onFetch() if defined when fetching.
+  1. added: ARecord::fetchInstanceFromRow() so the fetch mechanism and events will fire when retrieving data from an in-memory object as if it was fetched from the database itself.
+  1. CHANGE/FIX: WornForCLI fixed for a reference to a non-static method inside of a static method.
+  1. CHANGE/FIX: ensure non-sequential array SQL parameters are handled correctly by SqlBuilder.
+  1. CHANGE/FIX: detect a coding error while passing in an Object as a SQL parameter.
+  1. added: Director/Model::stringify() helper method to ensure an array or object will be properly JSON encoded when being used as a SQL parameter.
+  1. added: helper method Auth::getOrgsCursor() used to loop through orgs.
+  1. added: permission helper method AuthGroups::isAllowedForOrg().
+  1. CHANGE/FIX: AuthAccount costume updated to handle extra data better like list of auth groups, hardware IDs, and lockout info.
+  1. added: WornForExportData::appendFieldListWithMapInfo().
+  1. added: helper method Account::setAuthIsActive() as an alias for Account::setInvitation().
+  1. added: AOrgDbModel as an ancestor class to help ensure basic definitions for custom data models.
+  1. added: helper String functions to detect and remove the BOM character from text.
+
 ### 4.3.0 (2019-Apr-19)
-  Note: I consider this particular release to be a very stable release of multi-tenancy work since 4.0.0. No major changes anticipated.
   1. CHANGE/FIX: ensure venues, orgs, permissions, and cli website upgrade features work as expected.
   1. CHANGE/FIX: ensure the getSiteUrl() and getFullUrl() methods work with their arguments in a similar fashion.
   1. CHANGE/FIX: ensure password reset by email feature still works as expected.

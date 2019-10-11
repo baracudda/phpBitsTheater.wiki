@@ -1,5 +1,18 @@
 ## BitsTheater Framework Changelog
 
+### 4.4.0 (2019-Oct-11)
+  1. CHANGE: moved APIResponse and BrokenLeg to Wardrobe so websites can override if need be.
+  1. CHANGE: Base costume ABitsCostume::exportData() now calls constructExportObject() to be more in line with other costume behaviors.
+  1. CHANGE: added optional org_id parameter to IDirected::getProp() and getConfigSetting().
+  1. CHANGE: added http status code param to Actor::setApiResults() since the APIResults costume supports it, too.
+  1. CHANGE/FIX: IteratedSet descendant AuthGroupList now defines DEFAULT_ITEM_CLASS.
+  1. NEW FEATURE: PropsMaster costume to handle simultaneous models per org connection.
+  1. NEW FEATURE: A view script and Auth model methods for handling long running "202" tasks. UI code would poll the endpoint until a 200 is returned with hints about how long to sleep before the next poll in the 202 response.
+  1. NEW FEATURE: non-website admin server scripts useful as examples: e.g. search across orgs for a value in a particular table.
+  1. NEW FEATURE: AuthMobile rows now support deactivate/re-activate mechanism to handle cases where fingerprint hash needs to be updated due to a factory reset of the device - akin to re-pairing a Bluetooth device.
+  1. added: restrictPublicFieldList() and getDefaultExportFieldList() which respects the object's $RESTRICTED_EXPORT_FIELD_LIST array property to WornForExportData trait.
+  1. added: AmazonS3 model keeps track of the region being used and provides methods to copy from bucket to bucket and deleting files.
+
 ### 4.3.1 (2019-Aug-22)
   1. IMPORTANT FIX: updating an account to modify org membership will not forget orgs not visible to current one.
   1. added: email reset link venue.

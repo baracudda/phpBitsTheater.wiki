@@ -1,5 +1,23 @@
 ## BitsTheater Framework Changelog
 
+### 4.5.0 (2020-June-3)
+  1. CHANGE: ensure loaded permissions are session cached.
+  1. CHANGE: ensure auth group (role) creation contains a parent auth group ID unless it is for Root org.
+  1. CHANGE: Config Settings are now session cached per org for faster website response times. However, this means config setting changes will not be seen by browsers until logout/login occurs.
+  1. CHANGE: CurlRequestBuilder defaults to 6400K output buffer; added initRequest() to support chaining since createRequest() does not return $this.
+  1. CHANGE/FIX: ensure we clear out our session cache on logout.
+  1. CHANGE/FIX: CommonMySql::deepConvert of timestamps was never implemented correctly (only worked shallowly), now fixed to actually go deep into the array/object passed in as the name implied.
+  1. CHANGE/FIX: modified auth cookie handling to allow multiple simultaneous API calls to consume the same cookie and yet still be secure by consuming the cookie after a short period of time.
+  1. NEW FEATURE: ManagedConfig costumes for helping create an easy mechanism to download protected files like a JSON configuration file.
+  1. added: Director::getSiteLandingPage() method so it is easier for descendants to do their own thing.
+  1. added: MultiOrgProcessor costume for helping descendant classes loop through a set of orgs to process.
+  1. added: Strings::diffTime() and Strings::calcExpiresHeader() to help calculate cache duration headers.
+  1. added: ConfigResEntry::placeholder property so config settings widgets can display system-defined placeholders for input widgets or set as button labels for actions.
+  1. added: The `results_as_csv` view adds option `bUseBOM` to prepend the file with a Byte Order Mark to flag the contents as UTF-8 content.
+  1. added: The `results_as_csv` view adds `csv_opt_col_names_to_prepend_equal` to optionally turn off the Excel helper feature that ensure Excel imports a cell as text-only.
+  1. added: The `results_as_json` view adds `output_filename` support to optionally set the Content-Disposition header as an attachment for download rather than return the file as web page content.
+  1. added: WornForRestService::constructHostUrlParts() to support parseurl() arrays.
+
 ### 4.4.0 (2019-Oct-11)
   1. CHANGE: moved APIResponse and BrokenLeg to Wardrobe so websites can override if need be.
   1. CHANGE: Base costume ABitsCostume::exportData() now calls constructExportObject() to be more in line with other costume behaviors.

@@ -1,5 +1,13 @@
 ## BitsTheater Framework Changelog
 
+### 5.0.0 (2020-Sept-15)
+  1. CHANGE: updated to run under PHP 7!
+  1. CHANGE/FIX: removing an org from an account also removes all permissions assigned from that org.
+  1. CHANGE: Accounts now have an admin-only readable comment field.
+  1. CHANGE: CSV output refined: empty quotes are omitted; also omit equal prefix if value contains a comma already (Excel quirk).	
+  1. added: respect "oid" URL query parameter to automatically set the org to that ID.
+  1. added: long running task Interface and Trait helper costumes.
+
 ### 4.5.0 (2020-June-3)
   1. CHANGE: ensure loaded permissions are session cached.
   1. CHANGE: ensure auth group (role) creation contains a parent auth group ID unless it is for Root org.

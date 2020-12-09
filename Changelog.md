@@ -1,5 +1,16 @@
 ## BitsTheater Framework Changelog
 
+### 5.1.0 (2020-Dec-09)
+  1. BREAKING CHANGE: WornForExportData::appendFieldListWithMapInfo() is now STATIC.
+  1. CHANGE: vast speed improvements getting a list of accounts by:  
+    * setting flags so one big select statement with fields as CSV strings that get parsed is generated instead of generating 3 or more subqueries while looping through fetching data (which may lead to thousands of SQL queries for a single list of list of a few hundred).  
+    * exportFieldList parsing done once for the set of results desired instead of n-times during the individual item constructor.
+  1. CHANGE/FIX: adding an empty array to a SQL parameter in SqlBuilder treats it as NULL instead of generating "IN ()".
+  1. CHANGE/FIX: updating roles assigned to an account now correctly removes roles if more than 25 are defined.
+  1. NEW FEATURE: LogMessage costume for easily creating detailed JSON log objects.
+  1. added: CLI actionWaitForDbConn script to help facilitate Bash scripts that poke website endpoints.
+  1. added: Roles & Orgs now have endpoints to "get X for current org and suborgs" so UI widgets behave correctly.
+
 ### 5.0.0 (2020-Sept-15)
   1. CHANGE: updated to run under PHP 7!
   1. CHANGE/FIX: removing an org from an account also removes all permissions assigned from that org.

@@ -1,5 +1,9 @@
 ## BitsTheater Framework Changelog
 
+### 5.1.1 (2020-Dec-16)
+  1. CHANGE/FIX: default export account fields should use getDefaultExportFieldList().
+  1. CHANGE/FIX: CLI action to create the database should only create tables if none exist; else it derails migration from v3.x to v4.x.
+
 ### 5.1.0 (2020-Dec-09)
   1. BREAKING CHANGE: WornForExportData::appendFieldListWithMapInfo() is now STATIC.
   1. CHANGE: vast speed improvements getting a list of accounts by:  

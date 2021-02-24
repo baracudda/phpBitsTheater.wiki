@@ -1,5 +1,10 @@
 ## BitsTheater Framework Changelog
 
+### 5.2.0 (2021-Feb-24)
+  1. CHANGE/FIX: account update now does not require account_groups_ids parameter.
+  1. CHANGE/FIX: org creation placeholders to avoid "group_id" not found error.
+  1. added: a hidden last_org AccountPref to remember a user's most recent orgID.
+
 ### 5.1.1 (2020-Dec-16)
   1. CHANGE/FIX: default export account fields should use getDefaultExportFieldList().
   1. CHANGE/FIX: CLI action to create the database should only create tables if none exist; else it derails migration from v3.x to v4.x.

@@ -1,5 +1,8 @@
 ## BitsTheater Framework Changelog
 
+### 5.2.1 (2021-Feb-25)
+  1. CHANGE/FIX: delete account now also deletes child records in the AccountPrefs model.
+
 ### 5.2.0 (2021-Feb-24)
   1. CHANGE/FIX: account update now does not require account_groups_ids parameter.
   1. CHANGE/FIX: org creation placeholders to avoid "group_id" not found error.

@@ -1,5 +1,23 @@
 ## BitsTheater Framework Changelog
 
+### 5.2.2 (2022-Jan-06)
+  1. CHANGE/FIX: WornForRestService trait fixes request resource leak.
+  1. CHANGE/FIX: LogMessage costume to work with more than just strings (nested arrays/objects).
+  1. CHANGE/FIX: CurlRequestBuilder now uses the LogMessage costume.
+  1. CHANGE/FIX: ancestor of TicketViaMobileApp is now venue\TicketViaAuthHeaderBroadway instead of the wardrobe version so that apps that override that class inherit the changes correctly.
+  1. CHANGE/FIX: updated email lib to use latest version.
+  1. CHANGE/FIX: updated default rights groups page to not be broken if viewing a suborg.
+  1. CHANGE/FIX: updated UUID generation to _not_ use Math.random(), if possible, if needed.
+  1. CHANGE/FIX: json encoded logs now have level_num and level is now a name.
+  1. CHANGE/FIX: Strings::getAllHeaders() now returns content_type and content_length.
+  1. CHANGE/FIX: setcookie() sets 'samesite' to 'Lax' to keep up with evolving browser practice.
+  1. added: Orgs may now be easily disabled.
+  1. added: endpoint api/account/checkPermission.
+  1. added: Director::getRequestOrgID() method to read a header value before reading GET/POST data for 'oid' as org_id.
+  1. added: Strings::redactURL() to easily hide passwords embedded in URLs for use in Logs.
+  1. added: parameter WornForExportData::getDefaultExportFieldList( $aAddTheseFields=null ) added to easily get and append to default data fields.
+  1. added: AuthMobile costume to work with AuthMobile records.
+
 ### 5.2.1 (2021-Feb-25)
   1. CHANGE/FIX: delete account now also deletes child records in the AccountPrefs model.
 

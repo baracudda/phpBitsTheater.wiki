@@ -1,5 +1,12 @@
 ## BitsTheater Framework Changelog
 
+### 5.2.2 (2022-Mar-29)
+  1. CHANGE/FIX: Disable Org feature failed to detect schema needed updating.
+  1. CHANGE/FIX: LogMessage costume error logging now correctly sends to LOG_ERR.
+  1. CHANGE/FIX: Fix the "Incorrect datetime value: ‘now’ for column ‘verified_ts’".
+  1. added: Send Test Email button to site settings area.
+  1. added: 'X-Content-Type-Options: nosniff header for IE & Edge.
+
 ### 5.2.2 (2022-Jan-06)
   1. CHANGE/FIX: WornForRestService trait fixes request resource leak.
   1. CHANGE/FIX: LogMessage costume to work with more than just strings (nested arrays/objects).

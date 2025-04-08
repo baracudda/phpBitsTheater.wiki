@@ -1,5 +1,10 @@
 ## BitsTheater Framework Changelog
 
+### 6.0.0 (2025-Apr-08)
+  1. added: PHP8 support.
+  1. added: models/AuthOrgsBase (between Basic and AuthOrgs with Mobile app integration)
+  1. added: IDirected trait for easy/simple support (WornForIDirectedSupport.
+
 ### 5.2.3 (2022-Mar-29)
   1. CHANGE/FIX: Disable Org feature failed to detect schema needed updating.
   1. CHANGE/FIX: LogMessage costume error logging now correctly sends to LOG_ERR.
